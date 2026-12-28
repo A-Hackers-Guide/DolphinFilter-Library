@@ -22,9 +22,15 @@ case "$DECISION" in
   merge)
     printf 'Checks passed, added to the library.\n\n%s\n' "$NOTES" > body.txt
     gh pr comment "$PR" --body-file body.txt
-    if [ "$AUTHOR" = "A-Hackers-Guide" ]; then gh pr merge "$PR" --squash --author-email 289517818+A-Hackers-Guide@users.noreply.github.com
-    else gh pr merge "$PR" --squash; fi || exit 1
-    git checkout -q main && git pull -q --ff-only origin main
+    if [ "$AUTHOR" = "A-Hackers-Guide" ]; then
+      # the owner's own commits go in as they are (fast-forward), so every commit keeps the owner's noreply address;
+      # GitHub marks the pull request merged once its commits are on main
+      git checkout -q main && git merge -q --ff-only "$REF" 2>/dev/null || git merge -q --no-ff --no-edit "$REF" || exit 1
+      git push -q origin main || exit 1
+    else
+      gh pr merge "$PR" --squash || exit 1
+      git checkout -q main && git pull -q --ff-only origin main
+    fi
     python3 tools/review.py index; git add index.json
     git diff --cached --quiet || { git commit -qm "Update index"; git push -q origin main; } ;;
   conflict)
