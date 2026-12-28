@@ -35,9 +35,7 @@ def num(x) -> bool:
 
 
 # the streaming sites a plan may point at ("watch": the title's own page there); nothing else is ever linked
-WATCH_HOSTS = {"www.disneyplus.com", "disneyplus.com", "www.netflix.com", "www.hulu.com", "play.max.com", "www.max.com",
-               "www.amazon.com", "www.primevideo.com", "www.peacocktv.com", "www.youtube.com", "youtube.com", "tv.apple.com",
-               "www.paramountplus.com"}
+WATCH_HOSTS = {"www.hbomax.com", "app.roku.com", "www.nick.com", "www.disneyplus.com", "disneyplus.com", "www.netflix.com", "www.hulu.com", "play.hbomax.com", "play.max.com", "www.max.com", "www.amazon.com", "www.primevideo.com", "tv.apple.com", "www.peacocktv.com", "www.paramountplus.com", "www.starz.com", "www.mgmplus.com", "www.amcplus.com", "www.discoveryplus.com", "www.britbox.com", "www.crunchyroll.com", "app.plex.tv", "watch.plex.tv", "tubitv.com", "pluto.tv", "therokuchannel.roku.com", "www.pbs.org", "www.philo.com", "watch.sling.com", "www.fubo.tv", "tv.youtube.com", "pbskids.org", "disneynow.com", "www.nickjr.com", "www.cartoonnetwork.com", "www.youtubekids.com", "www.youtube.com", "youtube.com"}
 
 
 def watch_url(u) -> str:
