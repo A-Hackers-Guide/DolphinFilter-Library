@@ -1,12 +1,14 @@
 name: Review uploaded plans
+# Starts within a minute of an upload (after "Upload arrived"), and every 5 minutes as a backstop.
 # Uploads arrive as pull requests from people's own GitHub accounts (the DolphinFilter app makes them).
 # This runs from main with main's tools and goes through every open upload; an upload's files are fetched and only
 # read as data, so a pull request can't change what checks it.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: ["Upload arrived"]
+    types: [completed]
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 concurrency:
   group: library

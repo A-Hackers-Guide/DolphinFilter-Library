@@ -1,0 +1,13 @@
+name: Upload arrived
+# Only a signal: a new upload starts the review at once (the review runs from main with main's tools, see review.yml).
+# It reads nothing from the upload and has no permissions.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions: {}
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "upload arrived"

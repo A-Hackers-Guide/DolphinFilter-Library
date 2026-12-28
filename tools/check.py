@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 CATS = set(json.loads((HERE / "cats.json").read_text()))
 RATINGS = {"grandma", "g", "pg", "pg13"}
 TOP = {"format", "version", "title", "year", "service", "duration", "timeline", "made", "made_by", "cues", "bleeps",
-       "scenes", "heard", "ads", "app", "hash"}
+       "scenes", "heard", "ads", "app", "hash", "watch"}
 BLEEP = {"s", "e", "cat", "how", "conf", "w", "wid", "ok"}
 SCENE = {"s", "e", "kind", "how", "conf"}
 MASK = re.compile(r"^[a-z]\*{1,30}$|^$")
@@ -34,6 +34,31 @@ def num(x) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool) and -1 <= x <= 6 * 3600 + 600
 
 
+# the streaming sites a plan may point at ("watch": the title's own page there); nothing else is ever linked
+WATCH_HOSTS = {"www.disneyplus.com", "disneyplus.com", "www.netflix.com", "www.hulu.com", "play.max.com", "www.max.com",
+               "www.amazon.com", "www.primevideo.com", "www.peacocktv.com", "www.youtube.com", "youtube.com", "tv.apple.com",
+               "www.paramountplus.com"}
+
+
+def watch_url(u) -> str:
+    """a title's page on a known streaming site, cleaned (https, no tracking query), else ''"""
+    from urllib.parse import urlsplit
+    u = str(u or "").strip()
+    if len(u) > 200 or any(c in u for c in "\"'<> \t\n"):
+        return ""
+    try:
+        x = urlsplit(u)
+    except ValueError:
+        return ""
+    if x.scheme != "https" or x.hostname not in WATCH_HOSTS or x.username or x.password or x.port:
+        return ""
+    if not re.fullmatch(r"[A-Za-z0-9/_.%~-]{0,160}", x.path or ""):
+        return ""
+    v = re.search(r"(?:^|&)v=([A-Za-z0-9_-]{6,20})(?:&|$)", x.query or "") if x.hostname.endswith("youtube.com") else None
+    q = f"v={v.group(1)}" if v else ""
+    return f"https://{x.hostname}{x.path}" + (f"?{q}" if q else "")
+
+
 def check(p) -> list[str]:
     bad = []
     if not isinstance(p, dict) or p.get("format") != "pblp" or p.get("version") != 1:
@@ -45,6 +70,8 @@ def check(p) -> list[str]:
     t = p.get("title")
     if not isinstance(t, str) or not t.strip() or len(t) > 200:
         bad.append("needs a title")
+    if "watch" in p and watch_url(p["watch"]) != p["watch"]:
+        bad.append("watch must be a title page on a known streaming site")
     if not num(p.get("duration")) or not 60 <= p["duration"] <= 6 * 3600:
         bad.append("duration missing or out of range")
     for k, lim in (("cues", 20000), ("bleeps", 5000), ("scenes", 2000), ("heard", 5000), ("ads", 200), ("made_by", 10)):
