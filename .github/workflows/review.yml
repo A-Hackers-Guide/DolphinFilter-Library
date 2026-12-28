@@ -1,0 +1,87 @@
+name: Review uploaded plans
+# Uploads arrive as pull requests from people's own GitHub accounts (the DolphinFilter app makes them).
+# pull_request_target runs THIS file and the tools from main, never anything from the upload: the upload's files
+# are fetched and only read as data, so a pull request can't change what checks it.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+concurrency:
+  group: library
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+jobs:
+  review:
+    if: github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.pull_request.user.login }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch the upload (as data)
+        run: git fetch origin "pull/$PR/head:upload"
+      - name: Decide
+        id: d
+        run: python3 tools/review.py decide upload
+      - name: Merge
+        if: steps.d.outputs.decision == 'merge'
+        env:
+          NOTES: ${{ steps.d.outputs.notes }}
+        run: |
+          printf 'Checks passed, added to the library.\n\n%s\n' "$NOTES" > body.txt
+          gh pr comment "$PR" --body-file body.txt
+          # the owner's uploads keep the owner's private (noreply) address; everyone else keeps their own
+          if [ "$AUTHOR" = "A-Hackers-Guide" ]; then gh pr merge "$PR" --squash --author-email 289517818+A-Hackers-Guide@users.noreply.github.com
+          else gh pr merge "$PR" --squash; fi
+          git config user.name "A-Hackers-Guide"
+          git config user.email "289517818+A-Hackers-Guide@users.noreply.github.com"
+          git pull --ff-only origin main
+          python3 tools/review.py index
+          git add index.json
+          git diff --cached --quiet || git commit -m "Update index" && git push origin main
+      - name: Disagreement
+        if: steps.d.outputs.decision == 'conflict'
+        env:
+          NOTES: ${{ steps.d.outputs.notes }}
+          MOVE: ${{ steps.d.outputs.move }}
+          NEW: ${{ steps.d.outputs.new }}
+        run: |
+          git config user.name "A-Hackers-Guide"
+          git config user.email "289517818+A-Hackers-Guide@users.noreply.github.com"
+          mkdir -p ../hold
+          for f in $MOVE; do mkdir -p "../hold/$(dirname "$f")"; cp "$f" "../hold/$f"; done
+          for f in $NEW; do mkdir -p "../hold/$(dirname "$f")"; git show "upload:$f" > "../hold/$f"; done
+          # both versions go to dev for a person to look at
+          if git ls-remote --exit-code --heads origin dev >/dev/null; then git checkout -B dev origin/dev; else git checkout -B dev main; fi
+          cp -R ../hold/plans/. plans/
+          git add plans
+          git diff --cached --quiet || git commit -m "Held for review: plans that disagree (#$PR)"
+          git push origin dev
+          # and out of main until then
+          git checkout main
+          for f in $MOVE; do git rm -q "$f"; done
+          python3 tools/review.py index
+          git add -A plans index.json
+          git diff --cached --quiet || git commit -m "Hold disagreeing plans for review (#$PR)" && git push origin main
+          printf 'Two plans for the same movie disagree, so both moved to the dev branch for review.\n\n%s\n\nUpload: #%s\n' "$NOTES" "$PR" > body.txt
+          gh issue create --title "Plans disagree: review needed (#$PR)" --body-file body.txt
+          gh pr close "$PR" --comment "Disagrees with a plan already in the library. Both are on the dev branch now; see the new issue."
+      - name: Reject
+        if: steps.d.outputs.decision == 'reject'
+        env:
+          NOTES: ${{ steps.d.outputs.notes }}
+        run: |
+          printf 'This upload did not pass the checks:\n\n%s\n' "$NOTES" > body.txt
+          gh pr close "$PR" --comment "$(cat body.txt)"
+      - name: Tidy upload branches made in this repository
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'upload/')
+        env:
+          REF: ${{ github.event.pull_request.head.ref }}
+        run: git push origin --delete "$REF" || true
