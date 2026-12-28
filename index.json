@@ -1,1 +1,17 @@
-{"version": 1, "count": 0, "plans": []}
+{
+ "version": 1,
+ "count": 1,
+ "plans": [
+  {
+   "slug": "library-test-clip",
+   "hash": "83d6d51d4f0992989aeda21013aa2b7155e195c062607a5756b7114542f4f35e",
+   "title": "Library Test Clip",
+   "year": null,
+   "service": "test",
+   "duration": 600,
+   "bleeps": 4,
+   "scenes": 0,
+   "made": "2026-12-28T15:30:00Z"
+  }
+ ]
+}
