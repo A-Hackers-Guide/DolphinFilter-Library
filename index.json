@@ -1,5 +1,270 @@
 {
  "version": 1,
- "count": 0,
- "plans": []
+ "count": 24,
+ "plans": [
+  {
+   "slug": "deadpool",
+   "hash": "e9adfd9c5da2faeec6504a4dd577503bb4f11e7552e0f73d9645c0499ef3651f",
+   "title": "Deadpool",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 6624.778,
+   "bleeps": 164,
+   "scenes": 2,
+   "made": "2026-12-28T08:02:10Z"
+  },
+  {
+   "slug": "deadpool-2",
+   "hash": "dfa4ed5c13fcf9a69f6a57f9a79dac7adc0acae3a24299a1e12772dd0d142162",
+   "title": "Deadpool 2",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 7409.318,
+   "bleeps": 217,
+   "scenes": 1,
+   "made": "2026-12-28T08:42:17Z"
+  },
+  {
+   "slug": "deadpool-wolverine",
+   "hash": "dca3e27f8b358476f3b16b2bf71bd3f5e123f5f750b3493eb653bf4a6a843ebc",
+   "title": "Deadpool & Wolverine",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 7809.111,
+   "bleeps": 516,
+   "scenes": 5,
+   "made": "2026-12-28T05:11:26Z"
+  },
+  {
+   "slug": "hawkeye-s1-e1",
+   "hash": "c32aa0ac0518abed6b5880d45f265d7ed34ffa3fc3d12b5c2526d167dc55f102",
+   "title": "Hawkeye S1 E1",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2707.167,
+   "bleeps": 9,
+   "scenes": 0,
+   "made": "2026-12-28T11:10:29Z"
+  },
+  {
+   "slug": "hawkeye-s1-e2",
+   "hash": "8281f78dabcf36b55afc5c143a72e82c2be11a4090d16c94aac82ad086996236",
+   "title": "Hawkeye S1 E2",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 3132.625,
+   "bleeps": 15,
+   "scenes": 0,
+   "made": "2026-12-28T11:18:02Z"
+  },
+  {
+   "slug": "hawkeye-s1-e3",
+   "hash": "6a9e04b7e4bcbc0b3f5a6d0ebcd9ee44b56a3997c3333cfcfef4f628e82eca0f",
+   "title": "Hawkeye S1 E3",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2653.75,
+   "bleeps": 11,
+   "scenes": 0,
+   "made": "2026-12-28T11:28:50Z"
+  },
+  {
+   "slug": "hawkeye-s1-e4",
+   "hash": "682d126128954695ed331a171cbfd90e45501df22ce7cbab67651fd85f923c2f",
+   "title": "Hawkeye S1 E4",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2499.841,
+   "bleeps": 11,
+   "scenes": 0,
+   "made": "2026-12-28T11:36:11Z"
+  },
+  {
+   "slug": "hawkeye-s1-e5",
+   "hash": "dc68e08c5f0b1c376cb575e9cf72d70ea973c0428b5f759fec242d2bdaa440b9",
+   "title": "Hawkeye S1 E5",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2732.958,
+   "bleeps": 7,
+   "scenes": 0,
+   "made": "2026-12-28T11:43:47Z"
+  },
+  {
+   "slug": "hawkeye-s1-e6",
+   "hash": "e878ab608f75871e4b45f67b70789ae8389faa0690841428ded0b5e9feca8713",
+   "title": "Hawkeye S1 E6",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 3744,
+   "bleeps": 11,
+   "scenes": 0,
+   "made": "2026-12-28T11:51:40Z"
+  },
+  {
+   "slug": "loki-s2-e1",
+   "hash": "1926ba248a27c9d95fcb82db238d88cb85a66b09acfb0d80178c70089599e861",
+   "title": "Loki S2 E1",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2832.208,
+   "bleeps": 7,
+   "scenes": 0,
+   "made": "2026-12-28T11:58:37Z"
+  },
+  {
+   "slug": "loki-s2-e2",
+   "hash": "9105595e8ed52dbd5bb21f914b2d2c2d3aa6a9e2bd50cedfc4f53cdaf95615f0",
+   "title": "Loki S2 E2",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 3074.792,
+   "bleeps": 10,
+   "scenes": 0,
+   "made": "2026-12-28T12:05:48Z"
+  },
+  {
+   "slug": "loki-s2-e3",
+   "hash": "a11bacf181ea1bd2ba419a4c6deb43ae9a7dbeea7a31ed6dc3bd023eef803a38",
+   "title": "Loki S2 E3",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 3335.167,
+   "bleeps": 4,
+   "scenes": 0,
+   "made": "2026-12-28T12:12:58Z"
+  },
+  {
+   "slug": "loki-s2-e4",
+   "hash": "966e75b2798356f3087aa569da7ac3f29a244ca462d189cbed861be77e6266c2",
+   "title": "Loki S2 E4",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 3034.208,
+   "bleeps": 3,
+   "scenes": 0,
+   "made": "2026-12-28T12:20:42Z"
+  },
+  {
+   "slug": "loki-s2-e5",
+   "hash": "ca6d07c34da00641f58aa4cd9dc389d907c5091b744901b8daadfbc708af6157",
+   "title": "Loki S2 E5",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2793.937,
+   "bleeps": 1,
+   "scenes": 0,
+   "made": "2026-12-28T12:28:04Z"
+  },
+  {
+   "slug": "loki-s2-e6",
+   "hash": "415c511bf58e517d144ecd715b470d5ddd4b235dd43c0f94bdef2cee5146bf09",
+   "title": "Loki S2 E6",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 3491.679,
+   "bleeps": 22,
+   "scenes": 6,
+   "made": "2026-12-28T14:00:11Z"
+  },
+  {
+   "slug": "wandavision-s1-e1",
+   "hash": "020c31b397e87389f2e22cf78cc17de763da628953c1327b723f1ffd4496482a",
+   "title": "WandaVision S1 E1",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 1868.405,
+   "bleeps": 3,
+   "scenes": 0,
+   "made": "2026-12-28T09:55:05Z"
+  },
+  {
+   "slug": "wandavision-s1-e2",
+   "hash": "1e05f23ca5d9b678dfc2e5994247c2a01bc9926529c780f8b92dc12dc5e04214",
+   "title": "WandaVision S1 E2",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2308.594,
+   "bleeps": 4,
+   "scenes": 0,
+   "made": "2026-12-28T10:02:33Z"
+  },
+  {
+   "slug": "wandavision-s1-e3",
+   "hash": "2d7347b8b7d74d8b28da7c716d8fb562fb7d70e9341033a3f4a86b472cc86ae0",
+   "title": "WandaVision S1 E3",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2056.22,
+   "bleeps": 1,
+   "scenes": 0,
+   "made": "2026-12-28T10:17:54Z"
+  },
+  {
+   "slug": "wandavision-s1-e4",
+   "hash": "9dd4a47c5bca221906d4171e9f41c96536b01be2ceb209f352fa03d2ac445774",
+   "title": "WandaVision S1 E4",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2176.841,
+   "bleeps": 4,
+   "scenes": 0,
+   "made": "2026-12-28T10:25:16Z"
+  },
+  {
+   "slug": "wandavision-s1-e5",
+   "hash": "647f7b0039e71483714355a8cd37459c60fb5e10573ead14916698b7a5c0926d",
+   "title": "WandaVision S1 E5",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2574.238,
+   "bleeps": 4,
+   "scenes": 0,
+   "made": "2026-12-28T10:32:46Z"
+  },
+  {
+   "slug": "wandavision-s1-e6",
+   "hash": "55d1f62a040bf7eb959429da231c10ada7a72e04ca227611c28eb0b9512f4a60",
+   "title": "WandaVision S1 E6",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2377.083,
+   "bleeps": 7,
+   "scenes": 0,
+   "made": "2026-12-28T10:40:15Z"
+  },
+  {
+   "slug": "wandavision-s1-e7",
+   "hash": "3ba7261bbe293a0088883640aa1ec9fae3902f40c333ec3a7897d6992e77b2c3",
+   "title": "WandaVision S1 E7",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2352.224,
+   "bleeps": 3,
+   "scenes": 0,
+   "made": "2026-12-28T10:47:12Z"
+  },
+  {
+   "slug": "wandavision-s1-e8",
+   "hash": "6f00b4919c19d3b0ea9251ceee4a31df02d27739b649082e1bff6f56834580e1",
+   "title": "WandaVision S1 E8",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 2862.067,
+   "bleeps": 3,
+   "scenes": 0,
+   "made": "2026-12-28T10:54:46Z"
+  },
+  {
+   "slug": "wandavision-s1-e9",
+   "hash": "fb2cd2e371902a23d091d527bd49680d5656c144976e5fc334d283d376ea57f3",
+   "title": "WandaVision S1 E9",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 3071.568,
+   "bleeps": 10,
+   "scenes": 0,
+   "made": "2026-12-28T11:01:51Z"
+  }
+ ]
 }
