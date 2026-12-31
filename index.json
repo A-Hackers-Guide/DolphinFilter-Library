@@ -1,6 +1,6 @@
 {
  "version": 1,
- "count": 24,
+ "count": 25,
  "plans": [
   {
    "slug": "deadpool",
@@ -23,6 +23,17 @@
    "bleeps": 217,
    "scenes": 1,
    "made": "2026-12-28T08:42:17Z"
+  },
+  {
+   "slug": "deadpool-wolverine",
+   "hash": "0e860dda3f0161940a01c6aedb29ccc372a86f611bfc2bb5659098fefa46acfa",
+   "title": "Deadpool & Wolverine",
+   "year": null,
+   "service": "www.disneyplus.com",
+   "duration": 7809.111,
+   "bleeps": 516,
+   "scenes": 5,
+   "made": "2026-12-31T19:57:31Z"
   },
   {
    "slug": "deadpool-wolverine",
